@@ -1,8 +1,8 @@
 {
-  "image": "solar-photosphere-119d6c3cd65a.jpg",
-  "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2026/12/05/20261205_201500_1024_HMIIF.jpg",
-  "observedAt": "2026-12-05T20:15:00Z",
-  "retrievedAt": "2026-12-05T20:42:52.424Z",
-  "publishedAt": "Sat, 05 Dec 2026 20:40:09 GMT",
-  "sha256": "119d6c3cd65ac7b2243e1f2c11d5516b664c40540d34d80261097d3b58d509a9"
+  "image": "solar-photosphere-e92ae0fd3220.jpg",
+  "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2026/12/06/20261206_072238_1024_HMII.jpg",
+  "observedAt": "2026-12-06T07:22:38Z",
+  "retrievedAt": "2026-12-06T07:51:01.792Z",
+  "publishedAt": "Sun, 06 Dec 2026 07:50:07 GMT",
+  "sha256": "e92ae0fd322059e8b0f8f9982859ba3c9c878c492b4d1a9dd2bedd732fac61b2"
 }
