@@ -1,15 +1,16 @@
-// Extension optionnelle, chargée exclusivement par le raccourci Wi-Fi.
+// SB KARDS — Wi-Fi direct entre navigateurs (WebRTC), sans serveur local ni loopback.
+// Le protocole de duel et de sauvegarde sous « function confirmBox() » est inchangé.
 ;(()=>{
  if(!current29)return
- const token83=crypto.randomUUID().replaceAll('-','')
- const url='http://127.0.0.1:42983/'+token83
- let live83=false,launched83=false
- document.body.insertAdjacentHTML('beforeend',"<style>\n#lobby82{width:min(620px,95vw);color:#ecf7ff;max-height:94vh;padding:0;border:1px solid #75ddcb;border-radius:19px;background:radial-gradient(ellipse at 14% 0,#133e4f,transparent 58%),linear-gradient(125deg,#111424,#150d24);box-shadow:0 24px 100px #000b}\n#lobby82::backdrop{background:#020515ba;backdrop-filter:blur(6px)}\n#lobby82 .pane82{padding:clamp(17px,4vw,34px)}\n#lobby82 h2{margin:6px 0 12px;font:700 32px Georgia;color:#ffe4a8}\n#lobby82 p{font:15px/1.48 'Segoe UI';color:#d4e0ef}\n#lobby82 small,#lobby82 label{font:600 13px/1.4 'Segoe UI';color:#90e6da;letter-spacing:.055em}\n#lobby82 button,#lobby82 select,#lobby82 input{border:1px solid #5c6983;background:#151931;color:#fff;min-height:41px;border-radius:9px;padding:8px 12px;font:bold 15px 'Segoe UI';max-width:100%}\n#lobby82 button:hover{border-color:#deb37b;filter:brightness(1.24)}\n#lobby82 .main82{background:linear-gradient(#ffe5ab,#dc9e56);color:#211428;border-color:#ffe8a5}\n#lobby82 #deck82{width:100%;margin:7px 0 14px}\n#lobby82 input{width:100%;margin:5px 0 10px}\n#lobby82 #pin82,#lobby82 output{font:700 26px Consolas;letter-spacing:.17em}\n#lobby82 output{font-size:38px;display:block;color:#ffe29d;margin:10px auto}\n#lobby82 .options82{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n#lobby82 .options82>div{background:#060a1e7a;border:1px solid #7798a760;padding:16px;border-radius:13px}\n#lobby82 #state82{color:#ffdf9a;min-height:1em;margin:12px 0}\n#lobby82 #solo82{border:none;background:none;color:#a4dadc;padding:4px}\n#lobby82 #body82 button{margin:4px}\n#lobby82 details{margin:8px 0;font:13px 'Segoe UI'}\n#lobby82 summary{cursor:pointer}\nbody.duel82 #game header :is(#gold,#pack,button[onclick=\"restart()\"]){display:none!important}\nbody.duel82 #game #voyage{display:block!important;opacity:1!important;color:#ffcfad}\nbody.duel82 #contract{color:#a2f2e2;text-align:center}\n@media(max-width:550px){#lobby82 .options82{grid-template-columns:1fr}}\n</style>\n<dialog id=\"lobby82\"><div class=\"pane82\"><small>♆　SB KARDS　 /　 WI-FI LOCAL</small><h2 id=\"title82\">Duel à deux</h2><div id=\"body82\"></div><p id=\"state82\" role=\"status\"></p><button id=\"solo82\">← Retour au solo</button></div></dialog>")
+  document.body.insertAdjacentHTML('beforeend',"<style>\n#lobby82{width:min(620px,95vw);color:#ecf7ff;max-height:94vh;padding:0;border:1px solid #75ddcb;border-radius:19px;background:radial-gradient(ellipse at 14% 0,#133e4f,transparent 58%),linear-gradient(125deg,#111424,#150d24);box-shadow:0 24px 100px #000b}\n#lobby82::backdrop{background:#020515ba;backdrop-filter:blur(6px)}\n#lobby82 .pane82{padding:clamp(17px,4vw,34px)}\n#lobby82 h2{margin:6px 0 12px;font:700 32px Georgia;color:#ffe4a8}\n#lobby82 p{font:15px/1.48 'Segoe UI';color:#d4e0ef}\n#lobby82 small,#lobby82 label{font:600 13px/1.4 'Segoe UI';color:#90e6da;letter-spacing:.055em}\n#lobby82 button,#lobby82 select,#lobby82 input{border:1px solid #5c6983;background:#151931;color:#fff;min-height:41px;border-radius:9px;padding:8px 12px;font:bold 15px 'Segoe UI';max-width:100%}\n#lobby82 button:hover{border-color:#deb37b;filter:brightness(1.24)}\n#lobby82 .main82{background:linear-gradient(#ffe5ab,#dc9e56);color:#211428;border-color:#ffe8a5}\n#lobby82 #deck82{width:100%;margin:7px 0 14px}\n#lobby82 input{width:100%;margin:5px 0 10px}\n#lobby82 #pin82,#lobby82 output{font:700 26px Consolas;letter-spacing:.17em}\n#lobby82 output{font-size:38px;display:block;color:#ffe29d;margin:10px auto}\n#lobby82 .options82{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n#lobby82 .options82>div{background:#060a1e7a;border:1px solid #7798a760;padding:16px;border-radius:13px}\n#lobby82 #state82{color:#ffdf9a;min-height:1em;margin:12px 0}\n#lobby82 #solo82{border:none;background:none;color:#a4dadc;padding:4px}\n#lobby82 #body82 button{margin:4px}\n#lobby82 details{margin:8px 0;font:13px 'Segoe UI'}\n#lobby82 summary{cursor:pointer}\nbody.duel82 #game header :is(#gold,#pack,button[onclick=\"restart()\"]){display:none!important}\nbody.duel82 #game #voyage{display:block!important;opacity:1!important;color:#ffcfad}\nbody.duel82 #contract{color:#a2f2e2;text-align:center}\n@media(max-width:550px){#lobby82 .options82{grid-template-columns:1fr}}\n</style>\n<dialog id=\"lobby82\"><div class=\"pane82\"><small>♆　SB KARDS　 /　 WI-FI LOCAL</small><h2 id=\"title82\">Duel à deux</h2><div id=\"body82\"></div><p id=\"state82\" role=\"status\"></p><button id=\"solo82\">← Retour au solo</button></div></dialog>")
+ document.head.insertAdjacentHTML('beforeend','<style>#lobby82 textarea{box-sizing:border-box;width:100%;min-height:74px;margin:5px 0 8px;padding:9px 11px;border:1px solid #5c6983;border-radius:9px;background:#0b1022;color:#f4ecff;font:13px/1.35 Consolas,monospace;resize:vertical}#lobby82 textarea:focus{outline:2px solid #deb37b;outline-offset:1px}#lobby82 .hint82{font-size:13px;color:#a9dcd5;line-height:1.45}#lobby82 .webBadge82{display:inline-block;margin-bottom:5px;padding:3px 9px;border:1px solid #4caa9e;border-radius:20px;color:#9bf6df;font-size:11px;font-weight:700;letter-spacing:.06em}#lobby82 #cancelSignal{background:none;color:#c6d6e6}#lobby82 button:disabled{opacity:.55;cursor:wait}</style>')
  const dialog=$('lobby82'),body=$('body82'),state=$('state82'),title=$('title82')
  const base={play,place23,invoke,render,begin,fight,combat},me=cleanName(current29.name)
  let side=-1,phase='lobby',stopped=false,gameNo=1,profiles=[],myOffer,peerOffer,active=0,ply=0,seq=0,waiting=false,pending=null,settled=false,timeout,firstMove=true,ready=[false,false],ourDigest='',writes=Promise.resolve(),initialWallet
  let decks=slots15.map((a,i)=>a&&allowed(a)?i:-1).filter(i=>i>=0)
  let pick=decks.includes(active15)?active15:decks[0]
+ let pc=null,channel=null,role=null,connectTimer=null,inbox=Promise.resolve()
+ const SIGNAL_PREFIX='SBKARDS-WEBRTC-1:'
  function cleanName(n){return String(n||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,18)||'Capitaine'}
  function check(v){if(!v)throw Error('Échange invalide')}
  function panel82(t,msg=''){
@@ -17,18 +18,37 @@
   if(!dialog.open)dialog.showModal()
  }
  function btn(label,fn,primary=false,root=body){
-  let b=document.createElement('button');b.textContent=label;if(primary)b.className='main82';b.onclick=fn;root.append(b);return b
+  let b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='main82';b.onclick=fn;root.append(b);return b
  }
  function solo(){
-  if(!launched83){dialog.close();dialog.remove();window.removeEventListener('pagehide',stop);return}
-  stop();sessionStorage.setItem('sb29.launch',current29.id);location.hash='';location.reload()
+  if(['dice','match','complete','again'].includes(phase)){
+   stop();sessionStorage.setItem('sb29.launch',current29.id);location.hash='';location.reload();return
+  }
+  stop()
+  try{dialog.close();dialog.remove()}catch{}
+  window.removeEventListener('pagehide',stop)
  }
- $('solo82').onclick=solo
- dialog.oncancel=e=>{e.preventDefault();if(phase==='lobby')solo()}
+ function closeTransport(sayBye=false){
+  clearTimeout(connectTimer)
+  const dc=channel
+  channel=null
+  if(dc){
+   try{if(sayBye&&dc.readyState==='open')dc.send(JSON.stringify({t:'_bye'}))}catch{}
+   try{dc.onopen=dc.onmessage=dc.onclose=dc.onerror=null;dc.close()}catch{}
+  }
+  try{pc?.close()}catch{}
+  pc=null
+ }
  function stop(){
   if(stopped)return
-  stopped=true;clearTimeout(timeout);epoch++
-  if(launched83)try{navigator.sendBeacon(url,'QUIT')}catch{}
+  stopped=true;clearTimeout(timeout);clearTimeout(connectTimer);epoch++
+  closeTransport(true)
+ }
+ function resetToHome(error=''){
+  if(stopped)return
+  clearTimeout(timeout);clearTimeout(connectTimer);closeTransport(true)
+  role=null;side=-1;phase='lobby';profiles=[];myOffer=peerOffer=undefined;waiting=false;pending=null;busy=false;writes=Promise.resolve();inbox=Promise.resolve()
+  home(error)
  }
  function fail(reason){
   if(stopped)return
@@ -37,72 +57,202 @@
   panel82(settled?'Salon fermé':'Connexion interrompue',reason||'La partie réseau a été arrêtée. Retourne au menu pour réessayer.')
   if(!settled)body.innerHTML='<p>Aucun résultat n’a été compté. Tu peux continuer ta progression en solo.</p>'
  }
- window.addEventListener('pagehide',stop)
- async function ask(data){
-  let r=await fetch(url,{method:'POST',body:data,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(6500)})
-  if(!r.ok)throw Error('local')
-  return r.text()
+ window.addEventListener('pagehide',()=>stop())
+ $('solo82').onclick=solo
+ dialog.oncancel=e=>{e.preventDefault();if(['lobby','signaling','connected'].includes(phase))solo()}
+ function signalBytes(bytes){
+  let binary='';for(let i=0;i<bytes.length;i+=0x7000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x7000))
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ }
+ function signalUnbytes(text){
+  let s=text.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='='
+  const binary=atob(s),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes
+ }
+ async function encodeSignal(sdp){
+  const raw=new TextEncoder().encode(sdp)
+  if(typeof CompressionStream==='function'){
+   try{
+    const zipped=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())
+    return SIGNAL_PREFIX+'z'+signalBytes(zipped)
+   }catch{}
+  }
+  return SIGNAL_PREFIX+'r'+signalBytes(raw)
+ }
+ async function decodeSignal(code){
+  if(typeof code!=='string')throw Error('Code absent')
+  const compact=code.replace(/\s+/g,'')
+  if(!compact.startsWith(SIGNAL_PREFIX))throw Error('Ce n’est pas un code d’invitation SB Kards.')
+  const mode=compact[SIGNAL_PREFIX.length];let bytes=signalUnbytes(compact.slice(SIGNAL_PREFIX.length+1))
+  if(mode==='z'){
+   if(typeof DecompressionStream!=='function')throw Error('Ce navigateur ne peut pas lire ce code compressé.')
+   bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+  }else if(mode!=='r')throw Error('Format de code inconnu.')
+  const sdp=new TextDecoder().decode(bytes)
+  if(!sdp.startsWith('v=0'))throw Error('Code de connexion incomplet.')
+  return sdp
+ }
+ function waitForIce(connection){
+  if(connection.iceGatheringState==='complete')return Promise.resolve()
+  return new Promise(resolve=>{
+   let settled=false
+   const finish=()=>{if(settled)return;settled=true;clearTimeout(timer);connection.removeEventListener('icegatheringstatechange',check);connection.removeEventListener('icecandidate',candidate);resolve()}
+   const check=()=>{if(connection.iceGatheringState==='complete')finish()}
+   const candidate=e=>{if(!e.candidate)finish()}
+   const timer=setTimeout(finish,4500)
+   connection.addEventListener('icegatheringstatechange',check);connection.addEventListener('icecandidate',candidate);check()
+  })
+ }
+ async function copyCode(id,button){
+  const input=$(id);if(!input)return
+  input.focus();input.select()
+  let ok=false
+  try{await navigator.clipboard.writeText(input.value);ok=true}catch{}
+  if(!ok){try{ok=document.execCommand('copy')}catch{}}
+  if(button){const old=button.textContent;button.textContent=ok?'✓ Code copié':'Copie avec Ctrl+C';if(ok)setTimeout(()=>{if(button.isConnected)button.textContent=old},2200)}
+ }
+ function armConnectTimeout(){
+  clearTimeout(connectTimer)
+  connectTimer=setTimeout(()=>{
+   if(stopped||!pc)return
+   if(phase==='signaling'||(phase==='connected'&&!profiles.length))resetToHome('La connexion directe n’a pas abouti. Vérifie que les deux appareils sont sur le même Wi-Fi et que chaque code a bien été transmis, puis réessaie.')
+  },20000)
+ }
+ function linkState(){
+  return phase==='signaling'||phase==='connected'||phase==='dice'||phase==='match'||phase==='complete'||phase==='again'
+ }
+ function watchConnection(connection){
+  connection.addEventListener('connectionstatechange',()=>{
+   if(pc!==connection||stopped||connection.connectionState!=='failed')return
+   if(phase==='dice'||phase==='match'||phase==='complete'||phase==='again')fail('Le lien direct a échoué. Vérifie que les deux appareils sont toujours sur le même Wi-Fi, puis rouvre Multijoueur.')
+   else if(phase==='signaling'||phase==='connected')resetToHome('La connexion directe a échoué. Vérifie que les deux appareils sont sur le même Wi-Fi et que le code reçu correspond bien à cette tentative.')
+  })
  }
  function send(data){
-  let packet=JSON.stringify({...data,gameNo})
-  writes=writes.then(async()=>{if(!stopped)check(await ask('D '+packet)==='OK')}).catch(()=>fail())
+  const packet=JSON.stringify({...data,gameNo})
+  writes=writes.then(()=>{if(stopped)return;if(!channel||channel.readyState!=='open')throw Error('Lien direct fermé');channel.send(packet)}).catch(e=>{console.warn('Wi-Fi',e);fail('Le lien direct a été interrompu. Le duel est arrêté ; aucun résultat n’a été compté.')})
   return writes
  }
- async function poll(){
+ function incoming(data){
+  if(stopped)return
+  inbox=inbox.then(async()=>{
+   if(stopped)return
+   let m
+   try{m=JSON.parse(data)}catch{throw Error('Message Wi-Fi illisible')}
+   if(m&&m.t==='_bye')throw Error('PARTNER_LEFT')
+   await receive(m)
+  }).catch(e=>{
+   if(stopped)return
+   console.warn('Wi-Fi',e)
+   fail(e&&e.message==='PARTNER_LEFT'?'Ton partenaire a quitté le salon ou le Wi-Fi a été coupé. Pour rejouer, rouvre Multijoueur.':'Le lien a été perdu ou les deux plateaux ne correspondent plus. Le duel est arrêté.')
+  })
+ }
+ function channelReady(dc){
+  if(stopped||!channel||dc!==channel)return
+  if(dc.readyState!=='open'||phase!=='signaling')return
+  clearTimeout(connectTimer)
+  side=role==='host'?0:1;phase='connected';profiles=[];myOffer=peerOffer=undefined;waiting=false;pending=null;busy=false;gameNo=1;writes=Promise.resolve();inbox=Promise.resolve()
+  panel82('Partenaire trouvé','Échange des profils…')
+  send({t:'hello',name:me})
+ }
+ function bindChannel(dc){
+  channel=dc
+  dc.binaryType='arraybuffer'
+  dc.onopen=()=>channelReady(dc)
+  dc.onmessage=e=>{if(typeof e.data==='string')incoming(e.data);else if(e.data instanceof ArrayBuffer)incoming(new TextDecoder().decode(e.data))}
+  dc.onerror=()=>{if(!stopped)fail('Le lien direct a rencontré une erreur. Rouvre Multijoueur pour recommencer.')}
+  dc.onclose=()=>{if(!stopped&&channel===dc&&linkState())fail('Ton partenaire a quitté le salon ou le Wi-Fi a été coupé. Pour rejouer, rouvre Multijoueur.')}
+  if(dc.readyState==='open')channelReady(dc)
+ }
+ function roomErrorText(error){
+  const text=String(error&&error.message||error||'')
+  if(/invitation|code|sdp|incomplet|Aucun chemin/i.test(text))return text
+  return 'Vérifie que tu as collé tout le code reçu et que tu utilises le même navigateur pour les deux étapes.'
+ }
+ function showHostInvite(code){
+  panel82('1 · Invitation à envoyer','Ton code est prêt. Il sert uniquement à ouvrir la connexion directe : ne le transmets qu’au joueur qui doit rejoindre le salon.')
+  body.innerHTML='<p class="hint82">Fais parvenir ce code au deuxième joueur (message, courriel, etc.). Il doit le coller dans « Rejoindre », puis te renvoyer sa réponse.</p><label for="inviteCode">CODE D’INVITATION</label><textarea id="inviteCode" class="signal82" readonly rows="4" spellcheck="false"></textarea><button type="button" id="copyInvite" class="main82">Copier l’invitation</button><p class="hint82">Ensuite, colle ici le code de réponse du deuxième joueur :</p><label for="answerInput">RÉPONSE DU DEUXIÈME JOUEUR</label><textarea id="answerInput" class="signal82" rows="3" spellcheck="false" placeholder="Colle ici tout le code de réponse reçu…"></textarea><button type="button" id="acceptAnswer" class="main82">Se connecter</button><button type="button" id="cancelSignal">Annuler</button><p id="signalInfo82" class="hint82" role="status"></p>'
+  $('inviteCode').value=code
+  $('copyInvite').onclick=()=>copyCode('inviteCode',$('copyInvite'))
+  $('acceptAnswer').onclick=acceptAnswer
+  $('cancelSignal').onclick=()=>resetToHome('Connexion annulée.')
+ }
+ function showGuestAnswer(code){
+  panel82('2 · Réponse à renvoyer','Renvoie ce code à l’ordinateur qui a créé le salon. La connexion s’établira dès qu’il l’aura collé.')
+  body.innerHTML='<label for="answerCode">CODE DE RÉPONSE</label><textarea id="answerCode" class="signal82" readonly rows="4" spellcheck="false"></textarea><button type="button" id="copyAnswer" class="main82">Copier la réponse</button><p class="hint82">Aucun autre réglage n’est nécessaire. Dès que le premier joueur a collé ce code, l’échange des profils démarre automatiquement. Garde cet onglet ouvert.</p><button type="button" id="cancelSignal">Annuler</button><p id="signalInfo82" class="hint82" role="status">En attente de la connexion directe…</p>'
+  $('answerCode').value=code
+  $('copyAnswer').onclick=()=>copyCode('answerCode',$('copyAnswer'))
+  $('cancelSignal').onclick=()=>resetToHome('Connexion annulée.')
+ }
+ async function hostOffer(){
+  if(stopped||phase!=='lobby')return
+  $('host82').disabled=true;$('join82').disabled=true;$('deck82').disabled=true
+  role='host';side=0;phase='signaling';state.textContent='Création de l’invitation directe…'
   try{
-   while(!stopped){
-    let line=await ask('POLL')
-    if(stopped)return
-    if(line==='WAIT')continue
-    if(line.startsWith('HOST ')){
-     let [,pin,...ips]=line.split(' ')
-     panel82('Salon ouvert','En attente du deuxième PC…')
-     body.innerHTML='<p>Sur l’autre PC, choisis « Rejoindre » avec ce code.</p><output id="code82"></output><p id="ip82"></p>'
-     $('code82').textContent=pin;$('ip82').textContent='Adresse locale facultative • '+(ips.filter(Boolean).join(' / ')||'aucune interface privée')
-    }else if(line.startsWith('ERR '))home(line.slice(4))
-    else if(line.startsWith('LINK ')){
-     side=line==='LINK H'?0:1;phase='connected';panel82('Partenaire trouvé','Échange des profils…')
-     send({t:'hello',name:me})
-    }else if(line.startsWith('D '))await receive(JSON.parse(line.slice(2)))
-    else return fail('Ton partenaire a quitté le salon ou le Wi-Fi a été coupé. Pour rejouer, rouvre Multijoueur.')
-   }
-  }catch(e){console.warn('Wi-Fi',e);fail(side<0?'Rouvre Multijoueur. Si le navigateur le demande, autorise le réseau local.':'Le lien a été perdu ou les deux plateaux ne correspondent plus. Le duel est arrêté.')}
+   closeTransport()
+   const connection=pc=new RTCPeerConnection({iceServers:[],bundlePolicy:'max-bundle'})
+   watchConnection(connection)
+   bindChannel(connection.createDataChannel('sbkards',{ordered:true}))
+   await connection.setLocalDescription(await connection.createOffer())
+   await waitForIce(connection)
+   if(!connection.localDescription.sdp.includes('a=candidate:'))throw Error('Aucun chemin réseau local détecté. Vérifie que les deux appareils sont sur le même Wi-Fi.')
+   showHostInvite(await encodeSignal(connection.localDescription.sdp))
+  }catch(error){
+   console.warn('Wi-Fi',error)
+   if(stopped)return
+   closeTransport();role=null;side=-1;phase='lobby';home('Impossible de créer l’invitation : '+roomErrorText(error))
+  }
+ }
+ async function guestJoin(){
+  if(stopped||phase!=='lobby')return
+  const source=($('inviteInput')?.value||'').trim()
+  if(!source){state.textContent='Colle d’abord le code d’invitation reçu ; il commence par SBKARDS-WEBRTC-1:.';$('inviteInput')?.focus();return}
+  $('host82').disabled=true;$('join82').disabled=true;$('deck82').disabled=true
+  role='guest';side=1;phase='signaling';state.textContent='Lecture de l’invitation et préparation de la réponse…'
+  try{
+   const sdp=await decodeSignal(source)
+   closeTransport()
+   const connection=pc=new RTCPeerConnection({iceServers:[],bundlePolicy:'max-bundle'})
+   watchConnection(connection)
+   connection.ondatachannel=event=>bindChannel(event.channel)
+   await connection.setRemoteDescription({type:'offer',sdp})
+   await connection.setLocalDescription(await connection.createAnswer())
+   await waitForIce(connection)
+   if(!connection.localDescription.sdp.includes('a=candidate:'))throw Error('Aucun chemin réseau local détecté. Vérifie que les deux appareils sont sur le même Wi-Fi.')
+   showGuestAnswer(await encodeSignal(connection.localDescription.sdp))
+   armConnectTimeout()
+  }catch(error){
+   console.warn('Wi-Fi',error)
+   if(stopped)return
+   closeTransport();role=null;side=-1;phase='lobby';home('Impossible de lire l’invitation : '+roomErrorText(error))
+  }
+ }
+ async function acceptAnswer(){
+  if(stopped||role!=='host'||!pc||phase!=='signaling')return
+  const source=($('answerInput')?.value||'').trim()
+  if(!source){$('signalInfo82').textContent='Colle d’abord le code de réponse du deuxième joueur.';$('answerInput')?.focus();return}
+  $('acceptAnswer').disabled=true;$('signalInfo82').textContent='Établissement de la connexion directe…'
+  try{
+   const sdp=await decodeSignal(source)
+   await pc.setRemoteDescription({type:'answer',sdp})
+   armConnectTimeout()
+  }catch(error){
+   console.warn('Wi-Fi',error)
+   $('acceptAnswer').disabled=false
+   if($('signalInfo82'))$('signalInfo82').textContent='Réponse invalide ou incomplète. Vérifie que tu as collé tout le code reçu, puis réessaie.'
+  }
  }
  function home(error=''){
-  panel82('Multijoueur · Wi-Fi',error)
-  body.innerHTML='<p id="who82"></p><label>TON PAQUET<select id="deck82"></select></label><div class="options82"><div><b>Créer un salon</b><p>Un seul PC crée le salon sur votre Wi-Fi privé.</p><button class="main82" id="host82">Créer le salon</button></div><div><label>CODE DU SALON<input inputmode="numeric" maxlength="6" id="pin82" placeholder="000000" autocomplete="off"></label><details><summary>Adresse IP facultative</summary><input id="addr82" placeholder="192.168.1.20" maxlength="15"></details><button id="join82">Rejoindre</button></div></div><p>Victoire · 100 XP et 60 or　/　Défaite · 25 XP et 10 or<br>Égalité · 40 XP et 20 or. Aucun gain en cas de départ.</p>'
+  phase='lobby'
+  panel82('Duel à deux · Wi-Fi direct',error||'Connexion pair-à-pair dans le navigateur : ni installation, ni serveur local, ni réglage loopback.')
+  body.innerHTML='<p id="who82"></p><label for="deck82">TON PAQUET</label><select id="deck82"></select><div class="options82"><div><b>Héberger la partie</b><p>Crée un code d’invitation à transmettre au deuxième joueur. Aucun serveur SB Kards n’intervient.</p><button type="button" class="main82" id="host82">Créer le salon</button></div><div><b>Rejoindre</b><p>Colle ici le code d’invitation reçu du premier joueur, puis renvoie-lui ta réponse.</p><textarea id="inviteInput" class="signal82" rows="4" spellcheck="false" placeholder="Colle ici le code d’invitation (SBKARDS-WEBRTC-1:…)"></textarea><button type="button" id="join82">Rejoindre</button></div></div><p class="hint82">Les deux appareils doivent être sur le même Wi-Fi et garder la page ouverte. La connexion est directe entre les navigateurs ; aucun code ni aucune sauvegarde ne transite par un site tiers. Les réglages « Réseau local » et « Applis sur l’appareil » ne sont pas nécessaires.</p><p>Victoire · 100 XP et 60 or　/　Défaite · 25 XP et 10 or　/　Égalité · 40 XP et 20 or. Aucun gain en cas de départ.</p>'
   $('who82').textContent=me+' · Choisis ton paquet avant de jouer.'
   for(let i of decks)$('deck82').add(new Option(names15[i]+' · '+count55(slots15[i])+' cartes',i,false,i===pick))
-  if(!decks.length){state.textContent='Équipe un paquet valide dans Mes cartes en solo.';$('host82').disabled=$('join82').disabled=true}
+  if(!decks.length){state.textContent='Équipe un paquet valide dans Mes cartes en solo.';$('host82').disabled=true;$('join82').disabled=true}
   $('deck82').onchange=e=>pick=+e.target.value
-  async function connect(cmd){
-   $('host82').disabled=$('join82').disabled=$('deck82').disabled=true
-   if(!live83){
-    if(!window.cle83){fail('Module absent. Réinstalle la version 83 pour activer le Wi-Fi.');return}
-    launched83=true
-    state.textContent='Si Windows ou ton navigateur le demande, autorise l’ouverture de SB Kards Wi-Fi.'
-    const a=document.createElement('a')
-    a.href='sbkardswifi83://start/'+window.cle83+'/'+token83
-    a.click()
-    for(let j=0;j<35&&!stopped;j++){
-     await new Promise(resolve=>setTimeout(resolve,400))
-     try{if(await ask('HELLO')==='READY83'){live83=true;break}}catch{}
-    }
-    if(stopped)return
-    if(!live83){fail('Le module Wi-Fi ne répond pas. Vérifie que tu as accepté son ouverture et que le jeu est installé.');return}
-    poll()
-   }
-   state.textContent='Recherche sur le réseau local…'
-   ask(cmd).then(x=>{if(x!=='OK')fail()}).catch(()=>fail())
-  }
-  $('host82').onclick=()=>connect('HOST')
-  $('join82').onclick=()=>{
-   let pin=$('pin82').value.trim(),ip=$('addr82').value.trim()
-   if(!/^\d{6}$/.test(pin)||ip&&!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){state.textContent='Vérifie les six chiffres et l’adresse facultative.';return}
-   connect('JOIN '+pin+' '+ip)
-  }
+  $('host82').onclick=hostOffer
+  $('join82').onclick=guestJoin
  }
- function confirmBox(){
+function confirmBox(){
   panel82(me+' contre '+profiles[1-side],'Connexion établie · 30 PV chacun')
   body.innerHTML='<p>Paquet · <b id="my82"></b><br>Terrain partagé, pièges manuels et initiative aux dés.</p>'
   $('my82').textContent=names15[pick]
@@ -317,4 +467,3 @@
  }
  home()
 })()
-
