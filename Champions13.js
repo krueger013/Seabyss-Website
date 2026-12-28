@@ -513,6 +513,8 @@
     cleared: () => cleared13(),
     selected: () => pick13,
     active: () => champ13 ? { i: champ13.i, name: CHAMPIONS[champ13.i].name, stormUsed: champ13.stormUsed } : null,
+    setDuel: (i) => { if (!Number.isInteger(i) || !CHAMPIONS[i]) return false; champ13 = { i, stormUsed: false }; return true; },
+    setWins: (arr) => { if (!Array.isArray(arr) || arr.length !== CHAMPIONS.length || !arr.every((n) => Number.isSafeInteger(n) && n >= 0 && n < 1e9)) return false; wins13 = arr.slice(); saveRecord13(); return true; },
     open: () => openChampions13(),
     select: (i) => pickChampion13(i),
     start: (i) => startChampion13(i),

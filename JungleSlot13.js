@@ -449,6 +449,31 @@
     if (busy13 || !$('jungleMachine13')?.open) return null;
     const d = stateJungle13();
     if (d.mode === 'base' && gold < d.stake) return null;
+    const onlineMode = typeof window.SBK_CASINO_JUNGLE_ONLINE === 'function' ? window.SBK_CASINO_JUNGLE_ONLINE() : 'local';
+    if (onlineMode !== 'local') {
+      if (onlineMode === 'blocked' || typeof window.SBK_CASINO_JUNGLE_SPIN !== 'function') {
+        try { popup('Casino en ligne indisponible', '<p>La session du compte officiel est indisponible. Reconnecte le compte puis réessaie.</p><p>Aucun tour local n’a été joué : la progression officielle n’est pas mélangée.</p>', 'Fermer', ''); } catch {}
+        return null;
+      }
+      busy13 = true;
+      try { markBusy13(); } catch {}
+      try {
+        const remote = await window.SBK_CASINO_JUNGLE_SPIN(d.stake);
+        if (!remote || !remote.wallet || !remote.state || !remote.result) throw new Error('REPONSE_INVALIDE');
+        wheel16 = remote.wallet.wheel;
+        gold = remote.wallet.gold;
+        try { db29.setItem(purseKey, JSON.stringify(remote.wallet)); } catch {}
+        persist(); hud12();
+        busy13 = false; paintJungle13();
+        try { sfx15('spin'); if (remote.result.trigger) sfx15('loot'); else if (remote.result.win) sfx15('win'); } catch {}
+        return remote.result;
+      } catch (error) {
+        busy13 = false;
+        try { paintJungle13(); } catch {}
+        try { popup('Casino en ligne indisponible', '<p>La session du compte officiel est indisponible. Reconnecte le compte puis réessaie.</p><p>Aucun tour local n’a été joué : la progression officielle n’est pas mélangée.</p><small>' + String(error && error.message || error).replace(/[<>&]/g, '') + '</small>', 'Fermer', ''); } catch {}
+        return null;
+      }
+    }
     if (forcedGrid !== null && forcedGrid !== undefined && !validFinalGrid13(forcedGrid)) throw new Error('Grille jungle invalide');
     busy13 = true;
     const wasBonus = d.mode === 'bonus';

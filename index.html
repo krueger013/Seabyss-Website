@@ -1511,6 +1511,10 @@ function academy29(){
 }
 
 const $=id=>document.getElementById(id)
+// RNG dédiée aux règles de duel : remplacée par une graine déterministe pendant un rejeu ;
+// les autres usages (audio, casino, monde) gardent Math.random.
+function duelRandom(){return Math.random()}
+let duelReacts=null
 onresize=()=>$('game').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1440,innerHeight/840)+')'
 onresize()
 const art=[
@@ -2043,9 +2047,9 @@ function power16(i,p,q,attacker){if(i>=389)return effect68(i,p,q,attacker)
  case 'kill':attacker.hp=0;break
  case 'reflect':q.hp-=Math.min(4,atk(attacker));break
  case 'wall':enemies.forEach(u=>u.def=true);break
- case 'dice':{let d=1+Math.floor(Math.random()*5);q.hp-=d;say('Dés ardents · '+d+' dégâts.')}break
+ case 'dice':{let d=1+Math.floor(duelRandom()*5);q.hp-=d;say('Dés ardents · '+d+' dégâts.')}break
  case 'steal':q.hp--;heal(p,1);break
- case 'luck':if(Math.random()<.5){optionalDraw(p,2);say('Pile · pioche.')}else{heal(p,5);say('Face · soin.')}break
+ case 'luck':if(duelRandom()<.5){optionalDraw(p,2);say('Pile · pioche.')}else{heal(p,5);say('Face · soin.')}break
  case 'pierce':allies34().forEach(u=>u.pierce=true);break
  case 'chain':if(p.spells)allies34().forEach(u=>u.boost=(u.boost||0)+n);else wall22(p,1);break
  default:power22(op,n,p,q);break
@@ -3475,7 +3479,7 @@ const cycle68=[
 ['Dragon des heures',4,7,5,'Univers','Invocation en attaque','Récupère au sommet de ton paquet la dernière magie de ton cimetière. Tu peux faire une autre invocation normale ce tour, une seule fois par tour.',p=>{let u=lastMagic68(p);if(u)p.deck.push(p.grave.splice(p.grave.indexOf(u),1)[0].id);if(!p.extra68){p.used=false;p.extra68=true}}],
 ['Sablier renversé',0,0,0,'','','Inverse l’ordre de ton paquet et pioche 1 carte si ta main le permet.',p=>{p.deck.reverse();optionalDraw(p,1)},null,p=>p.deck.length>0],
 ['Grimoire des échos',1,0,0,'','','Bannis le dernier monstre de ton cimetière pour reprendre ta dernière magie du cimetière en main.',p=>{let u=remains40(p).at(-1);if(!u)return;ban68(p,u);reclaim40(p,lastMagic68(p))},null,(p,q,c)=>lastMagic68(p)&&remains40(p).length&&room68(p,c)],
-['Dés du destin',0,0,0,'','','Lance deux dés. Sur un double, pioche jusqu’à 3 cartes. Sinon, le plus grand dé moins le plus petit devient ton rempart, même si tu y perds.',p=>{let d=()=>1+Math.floor(Math.random()*6),a=d(),b=d();say('Dés · '+a+' et '+b);if(a===b)optionalDraw(p,3);else p.wall=Math.abs(a-b)}],
+['Dés du destin',0,0,0,'','','Lance deux dés. Sur un double, pioche jusqu’à 3 cartes. Sinon, le plus grand dé moins le plus petit devient ton rempart, même si tu y perds.',p=>{let d=()=>1+Math.floor(duelRandom()*6),a=d(),b=d();say('Dés · '+a+' et '+b);if(a===b)optionalDraw(p,3);else p.wall=Math.abs(a-b)}],
 ['Ciseaux du destin',2,0,0,'','','Choisis un ennemi visible. Bannis toutes ses copies du cimetière adverse. Il perd 2 ATQ par copie tant qu’il reste sur le terrain, minimum 1.',(p,q,u)=>{let a=q.grave.filter(c=>c.id===u.id);for(let c of a)ban68(q,c);mod68(u,-2*a.length)},null,(p,q)=>targets68(404,p,q).length],
 ['Permutation vitale',1,0,0,'','','Choisis un allié visible. Échange son ATQ actuelle et sa DEF. Les bonus temporaires d’ATQ sont consommés.',(p,q,c)=>{let a=atk(c)-bonus80(c,"a");c.boost=0;c.mod68=c.hp-cards[c.id][2];c.hp=a},null,p=>alive40(p).length],
 ['Cyclone des pages',1,0,0,'','','Chaque camp place sa main au fond de son paquet puis pioche autant de cartes. Les cartes de gauche sont placées au fond en premier.',(p,q)=>{for(let s of [p,q]){let a=s.hand.splice(0);a.forEach(c=>s.deck.unshift(c.id));optionalDraw(s,a.length)}},null,(p,q,c)=>p.hand.some(u=>u!==c)||q.hand.length],
@@ -4022,7 +4026,7 @@ function persist(){
  catch{$('warning').textContent='Or et collection temporaires · stockage bloqué'}
 }
 function gain(n){
- if(n<=0)return
+ if(window.SBK_DUEL_NO_LOCAL_REWARDS||n<=0)return
  gold+=n;earned+=n;say('+'+n+' or · '+earned+' ce duel');persist()
 }
 const maxCards23=cards.reduce((n,_,i)=>n+cap23(i),0)
@@ -4712,7 +4716,7 @@ else{
  if(loan)deck=loan22(exp22.kit-1,-1)
 }
 if(n!=='Joueur'||loan||styleDeck!==3)deck=fair55(deck);let mirrors23=0;deck=deck.map(id=>id===7&&++mirrors23>2?47:id)
-for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+for(let i=deck.length-1;i>0;i--){let j=Math.floor(duelRandom()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
 let p={n,terrain:null,fire:0,wall:0,spells:0,deck,grave:[],hp:30,hand:[],units:[],traps:Array(5).fill(null),get trap(){return this.traps.some(Boolean)}}
 if(loan||n==='Joueur'&&styleDeck===3){
 deal58(p,low);if(loan&&n==='Joueur'){deal58(p,exp22.kit===4&&owned[240]?i=>i===240:isTrap);deal58(p,i=>kind(i)==='Magie')}else{draw(p);draw(p)}
@@ -5699,6 +5703,9 @@ const dirs12={arrowup:-W12,w:-W12,z:-W12,arrowdown:W12,s:W12,arrowleft:-1,q:-1,a
 function init12(){for(let id of ['studio','market'])$(id).addEventListener('close',()=>{if(exploring)hud12()});window.addEventListener('pagehide',save12)}
 function result(){if(settled58||P.hp>0&&A.hp>0)return;settled58=over=true;
 let won=P.hp>0,tie=!won&&A.hp<=0;sfx15(won?'win':'lose')
+if(window.SBK_DUEL_NO_LOCAL_REWARDS){
+ let summary='<b>Duel en ligne</b><br>Tour '+round+' · Toi '+Math.max(0,P.hp)+' PV · '+A.n+' '+Math.max(0,A.hp)+' PV<br>Aucune recompense locale. Resultat verifie par le serveur.';
+ popup(tie?'Egalite':won?'Victoire':'Defaite',summary,'Fermer','');return}
 J84.finish(won);if(won)wheel16.tickets=(wheel16.tickets||0)+1;let report17=award17(won,tie)
 let first=won&&!cup19&&boss14&&!seals14[region]?win14():null
 let prize=first?first.label:won?drop():''
@@ -5751,6 +5758,7 @@ function deal58(p,test){
  else draw(p,p.deck.splice(j,1)[0])
 }
 function account58(){
+ if(window.SBK_DUEL_NO_LOCAL_REWARDS){previousHP=A.hp;return}
  const kills=A.units.filter(u=>u.hp<=0).length
  const damage=Math.max(0,previousHP-Math.max(0,A.hp))
  previousHP=A.hp
@@ -5760,7 +5768,7 @@ function account58(){
 }
 
 
-function progress11(k,n=1){if(!over)J84.hit(['unit','trap','sac','spell','kill','dmg'][k],n);
+function progress11(k,n=1){if(window.SBK_DUEL_NO_LOCAL_REWARDS)return;if(!over)J84.hit(['unit','trap','sac','spell','kill','dmg'][k],n);
  if(k!==contract58||over||n<=0)return
  let max=goals[k][1]
  if(questCount>=max)return
@@ -5804,7 +5812,7 @@ function swap11(){
  if(!opening||busy||over||round!==1||swaps.length<1||swaps.length>2)return
  let old=swaps.map(i=>P.hand[i].id)
  for(let i of swaps){let id=P.deck.pop();P.hand[i]={id,hp:cards[id][3]}}
- for(let id of old)P.deck.splice(Math.floor(Math.random()*(P.deck.length+1)),0,id)
+ for(let id of old)P.deck.splice(Math.floor(duelRandom()*(P.deck.length+1)),0,id)
  opening=false;sfx15('draw');$('spread').close();say('Main renouvelée · '+old.length+' carte(s)');render()
 }
 function reveal11(ids){sfx15('loot')
@@ -6319,7 +6327,7 @@ async function roll78(){
  let dice=box.querySelectorAll('i')
  for(let k=0;k<8;k++){
  if(epoch!==e)return
- a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6)
+ a=1+Math.floor(duelRandom()*6);b=1+Math.floor(duelRandom()*6)
  ;[a,b].forEach((v,j)=>dice[j].innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<u style="opacity:'+Number([[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]][v].includes(n))+'"></u>').join(''))
  if(k%3===0)sfx15('draw')
  await pause(65+k*9)
@@ -6826,6 +6834,15 @@ for(let remaining=10;remaining>0&&!over&&e===epoch;remaining--){
  await delay();if(e!==epoch||over)return
 let use=true
 if(P.traps.some(v=>trapOK34(v,P,c))&&c.id!==46){
+if(duelReacts!==null){
+ let raw=typeof duelReacts==='function'?duelReacts():duelReacts.shift()
+ if(Array.isArray(duelReacts)&&raw===undefined)throw Error('REACTION_PIEGE_MANQUANTE')
+ if(raw===undefined||raw===null||raw==='')throw Error('REACTION_PIEGE_INVALIDE')
+ let choice=Number(raw)
+ if(!Number.isInteger(choice)||choice<0||choice>P.traps.length)throw Error('REACTION_PIEGE_INVALIDE')
+ if(choice>0&&!trapOK34(P.traps[choice-1],P,c))throw Error('REACTION_PIEGE_INVALIDE')
+ use=choice===0?false:choice
+}else{
 $('modal').close()
 use=await new Promise(resolve=>{
 let m=$('modal')
@@ -6833,6 +6850,7 @@ m.returnValue=''
 popup('Activer un piège ?',nameOf(c)+' ('+atk(c)+' ATQ) attaque '+(t?nameOf(t):'ton capitaine')+'.<br>Choisis le piège à utiliser.<br>'+P.traps.map((v,i)=>trapOK34(v,P,c)?'<button onclick="this.closest(&quot;dialog&quot;).close(&quot;'+(i+1)+'&quot;)">'+nameOf(v)+' · '+cards[v.id][5]+'</button>':'').join(''),'Laisser passer','')
 m.onclose=()=>{m.onclose=null;resolve(Number(m.returnValue)||false)}
 })
+}
 }
 if(e!==epoch)return
 fight(c,P,t,use);render()}
@@ -6962,6 +6980,14 @@ $('modal').showModal()}
 function restart(){if(busy||over||cup19||exp22||boss14||arena12||path41)return;popup('Nouveau duel ?','La partie en cours sera perdue.','Recommencer','start()');$('modal').innerHTML+=' <button onclick="this.parentElement.close()">Annuler</button>'}
 function help(){popup('Les profondeurs','<b>Types et effets</b><br>Le symbole ✧ indique un monstre à effet. Un monstre normal peut recevoir des bonus. Une carte cachée ne fournit aucun type à son camp. Un piège incompatible reste posé pour la prochaine attaque. Dans Mes cartes, le filtre des familles permet aussi de repérer les magies et pièges associés à chaque type.</p><p>Miroir est limité à deux exemplaires. Les cinq cases Secrets accueillent des pièges et des magies face cachée. Clique sur un piège pour le poser. Pour une magie, clique sur la carte pour la lancer immédiatement ou sur Poser pour la cacher. Clique sur sa case à ton tour pour la lancer. Seul le propriétaire connaît une carte posée avant son activation. Un secret détruit avant son activation reste caché au rival.</p><p>Le ruban Combo signale une carte dont la condition spéciale est remplie. Clique sur une entrée du journal (J) pour afficher son origine et ses conséquences. Un sacrifice et une défausse ne déclenchent pas les effets de destruction. Le rempart absorbe les dégâts de combat, jusqu’à 6 points. La brûlure retire 1 PV et diminue de 1 au début du tour. Le livre compte les magies déjà jouées ce tour.</p><p>Réduis ton adversaire à zéro PV. Avant ton premier coup, « Main de départ » permet un échange unique de deux cartes au maximum. Le contrat à droite rapporte 12 or une fois par duel. Une invocation par tour. Le symbole ✧ indique un talent. Survole le monstre pour le lire. Les talents automatiques se déclenchent seuls. Utilise le bouton Pouvoir sous ton monstre à la place de son attaque. Les étoiles indiquent le rang. Rangs 3 et 4, sacrifie une créature. Rang 5, sacrifie deux créatures. Sorts et pièges sont gratuits. Clique sur un piège dans ta main pour remplir la première case libre sous tes créatures. Tu peux garder trois pièges armés et en dépenser un par attaque.</p><p>Les monstres en défense sont horizontaux. En attaque, ils sont verticaux. Dès le premier tour, clique sur ton monstre puis sur la cible dorée. Si aucun monstre ne protège le rival, choisis Attaquer pour frapper ses PV. Le bouton de droite lance toutes les attaques directes dans l’ordre du terrain. Les pièges peuvent les intercepter.</p><p>Tu peux jouer des cartes entre les attaques. Utilise Défense ou Passer en ATQ sous une créature libre pour changer sa position une fois par tour après le tour de pose. Chaque attaquant frappe une fois, sauf effet spécial. ATQ contre ATQ, le perdant est détruit et son capitaine perd la différence. Égalité, les deux disparaissent. Contre DEF, seule la défense dépassée est détruite. Si elle résiste, l’attaquant paie la différence en PV. Terrain vide, frappe directe.</p><p>Le cimetière contient aussi les magies et les pièges. Seuls les monstres peuvent être rappelés. Miroir peut être gardé pour une autre attaque. Survole les cartes pour leurs effets. Main limitée à 8. Pioche vide, perte de 3 PV.','Compris','')}
 $('modal').oncancel=e=>{if(over&&!$('modal').querySelector('.route'))e.preventDefault()}
+// Pont de lecture pour le journal de duel : aucune logique de jeu, uniquement des getters.
+window.SBK_DUEL_BRIDGE=Object.freeze({
+ get P(){return P},get A(){return A},get round(){return round},get busy(){return busy},get over(){return over},
+ get opening(){return opening},get rivalFirst78(){return rivalFirst78},get swaps(){return swaps},get settled58(){return settled58},
+ get styleDeck(){return styleDeck},get saved(){return saved?saved.slice():null},get owned(){return owned.slice()},get stage(){return stage},get region(){return region},get record(){return record.slice()},
+ setRng(fn){duelRandom=fn},
+ snapshot(){return JSON.stringify({round,busy,over,opening,rivalFirst78,previousHP,P,A})}
+});
 window.addEventListener('pointerdown',ac15);window.addEventListener('keydown',ac15);window.addEventListener('click',ac15);updateSound15();window.addEventListener('keydown',shortcut18);restoreLand60();init12();open12();if(current29){$('profile29').textContent='♙ Profil du joueur';$('profile29').title='Profil · '+current29.name}else open29()
 </script><style>
 #game #log{height:144px;margin-top:7px;display:flex;flex-direction:column;gap:4px}
@@ -7598,4 +7624,9 @@ document.getElementById('multi83').onclick=async function(){
 </script><style>.m86.x86_0{background-image:url(images/asset-076.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_1{background-image:url(images/asset-077.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_2{background-image:url(images/asset-078.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_3{background-image:url(images/asset-079.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_4{background-image:url(images/asset-080.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_5{background-image:url(images/asset-081.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_6{background-image:url(images/asset-082.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_7{background-image:url(images/asset-083.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_8{background-image:url(images/asset-084.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_9{background-image:url(images/asset-085.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_10{background-image:url(images/asset-086.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_11{background-image:url(images/asset-087.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_12{background-image:url(images/asset-088.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_13{background-image:url(images/asset-089.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_14{background-image:url(images/asset-090.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_15{background-image:url(images/asset-091.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_16{background-image:url(images/asset-092.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_17{background-image:url(images/asset-093.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_18{background-image:url(images/asset-094.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_19{background-image:url(images/asset-095.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_20{background-image:url(images/asset-096.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_21{background-image:url(images/asset-097.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_22{background-image:url(images/asset-098.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_23{background-image:url(images/asset-099.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_24{background-image:url(images/asset-100.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_25{background-image:url(images/asset-101.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_26{background-image:url(images/asset-102.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_27{background-image:url(images/asset-103.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_28{background-image:url(images/asset-104.webp)!important;background-position:center!important;background-size:cover!important}.m86.x86_29{background-image:url(images/asset-105.webp)!important;background-position:center!important;background-size:cover!important}</style>
 <script src="Champions13.js"></script>
 <script src="JungleSlot13.js"></script>
+<script src="CloudAccount13.js"></script>
+<script src="cloud-config.js"></script>
+<script src="CloudAccountUI13.js"></script>
+<script src="DuelReplay13.js"></script>
+<script src="CasinoOnline13.js"></script>
 </html>
