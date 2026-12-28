@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const VERSION = 1;
-  const ENGINE_SHA256 = '8e407469a21739f2d3335c501129a7182c493b7228834848e6dd80f0d2876bb1';
+  const ENGINE_SHA256 = "e0804dc27308ab39922ab4558422ff2c880bc7b728f37b9d6158aafe2bbc59ce";
   const bridge = window.SBK_DUEL_BRIDGE;
   const originals = {
     start: window.start, play: window.play, fight: window.fight, place23: window.place23,
