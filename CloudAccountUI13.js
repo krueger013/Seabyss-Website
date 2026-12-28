@@ -40,6 +40,8 @@
     const button = $('sbkCloudOpen'); if (!button) return;
     const s = state.client?.session;
     button.textContent = s ? '☁ ' + (state.profile?.username || s.user.email || 'Compte') : '☁ Compte';
+    const account = $('sbkProfileAccount');
+    if (account) account.textContent = s && state.profile?.username ? 'Compte : ' + state.profile.username : 'Compte en ligne';
     button.title = s ? modeLabel() : 'Se connecter ou créer un compte';
   }
 
@@ -132,6 +134,12 @@
     }
     return changed;
   }
+  function repaintProfiles() {
+    if (typeof index29 !== 'undefined' && typeof paint29 === 'function') {
+      index29 = localIndex();
+      paint29();
+    }
+  }
   async function refreshAccount() {
     state.profile = await state.client.profile();
     state.remote = await state.client.pullSave();
@@ -139,8 +147,15 @@
     state.starter = await state.client.pullStarterGrant();
     let linked = storage.getItem(linkKey());
     if (!linked && state.remote?.snapshot?.profile?.id && localHas(state.remote.snapshot.profile.id)) linked = state.remote.snapshot.profile.id;
+    if (state.remote && (!linked || !localHas(linked))) {
+      const imported = state.client.adoptRemote(state.remote);
+      linked = imported.id;
+      storage.setItem(linkKey(), linked);
+      storage.setItem(state.client.baseRevisionKey(), String(state.remote.revision));
+    }
     if (linked) storage.setItem(linkKey(), linked);
     state.linked = linked || null;
+    if (linked) repaintProfiles();
     state.lastSynced = null;
     state.conflict = null;
     if (state.linked && localHas(state.linked)) {
@@ -574,7 +589,9 @@
     close: closeDialog, viewSignin() { state.view = 'signin'; state.error = ''; state.message = ''; render(); }, viewSignup() { state.view = 'signup'; state.error = ''; state.message = ''; render(); }, viewRecover() { state.view = 'recover'; state.error = ''; state.message = ''; render(); },
     async signin() {
       if (state.busy) return; const email = val('sbkCloudEmail'), password = val('sbkCloudPassword'); state.busy = true; state.error = ''; state.message = ''; render();
-      try { await state.client.signIn(email, password); state.view = 'account'; await refreshAccount(); state.message = 'Connexion réussie.'; }
+      try { await state.client.signIn(email, password); state.view = 'account'; await refreshAccount();
+        state.message = state.remote ? 'Partie disponible dans Mes parties.' : 'Aucune partie en ligne. Sur le premier appareil, ouvre ta partie puis choisis Compte et Relier le profil local actif.';
+        if (state.remote && !state.conflict && $('profiles29')?.open) closeDialog(); }
       catch (e) { state.error = errorText(e); } finally { state.busy = false; render(); }
     },
     async signup() {
@@ -622,6 +639,7 @@
         const imported = state.client.adoptRemote(remote, { name: remote.snapshot.profile?.name });
         storage.setItem(linkKey(), imported.id); state.linked = imported.id; state.conflict = null;
         state.remote = remote; storage.setItem(state.client.baseRevisionKey(), String(remote.revision));
+        repaintProfiles();
         state.lastSynced = JSON.stringify(Cloud.extractSnapshot(storage, imported.id));
         state.message = 'Sauvegarde distante importée dans un nouveau profil local « ' + imported.name + ' ». Ouvre-le dans les Parties locales pour jouer. Les autres profils restent intacts.';
         setStatus('synced', 'Révision ' + remote.revision + ' importée localement.');
