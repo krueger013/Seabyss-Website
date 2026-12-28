@@ -57,6 +57,16 @@
       '<dialog id="sbkCloudDialog"><div class="cw"><div id="sbkCloudContent"></div></div></dialog><div id="sbkCloudToast" role="status"></div>'
     ].join(''));
     $('sbkCloudOpen').onclick = () => openDialog();
+    const saved = $('saved29');
+    if (saved && !$('sbkProfileAccount')) {
+      const account = document.createElement('button');
+      account.id = 'sbkProfileAccount';
+      account.type = 'button';
+      account.textContent = 'Compte en ligne';
+      account.style.cssText = 'display:block;margin:8px 0;padding:9px 16px;border-radius:20px;background:#102e40;color:#abffed;border:1px solid #58d9c9;cursor:pointer;font-weight:700';
+      account.onclick = openDialog;
+      saved.before(account);
+    }
     $('sbkCloudDialog').addEventListener('click', (event) => { const b = event.target.closest('button[data-act]'); if (b && !b.disabled) { const fn = actions[b.dataset.act]; if (fn) fn(); } });
     $('sbkCloudDialog').addEventListener('cancel', (event) => { event.preventDefault(); closeDialog(); });
     updateButton();
@@ -641,7 +651,7 @@
     render();
     return state.client;
   }
-  function stop() { if (state.timer) clearInterval(state.timer); state.timer = null; state.started = false; restoreMarketBridge(); state.client = null; try { root.DuelReplay13?.disableOnline?.(); } catch {} closeDialog(); $('sbkCloudOpen')?.remove(); $('sbkCloudDialog')?.remove(); $('sbkCloudToast')?.remove(); }
+  function stop() { if (state.timer) clearInterval(state.timer); state.timer = null; state.started = false; restoreMarketBridge(); state.client = null; try { root.DuelReplay13?.disableOnline?.(); } catch {} closeDialog(); $('sbkProfileAccount')?.remove(); $('sbkCloudOpen')?.remove(); $('sbkCloudDialog')?.remove(); $('sbkCloudToast')?.remove(); }
   // Pause l'autosave pendant un duel réglé : aucune sauvegarde locale ne doit avancer la révision
   // entre start et settle. Le flux de duel appelle pause puis, si aucun règlement n'est appliqué,
   // resume ; en cas de règlement, le rechargement réinitialise l'interface.
