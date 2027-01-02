@@ -1,8 +1,8 @@
 {
-  "image": "solar-photosphere-9e712e068edb.jpg",
-  "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2027/01/01/20270101_193000_1024_HMIIF.jpg",
-  "observedAt": "2027-01-01T19:30:00Z",
-  "retrievedAt": "2027-01-01T20:06:22.165Z",
-  "publishedAt": "Fri, 01 Jan 2027 20:00:09 GMT",
-  "sha256": "9e712e068edb3599b1de6ebd327db847b98f8b0a44cd105a18d9c62419d51579"
+  "image": "solar-photosphere-1a44018bdc9a.jpg",
+  "source": "https://sdo.gsfc.nasa.gov/assets/img/browse/2027/01/02/20270102_061500_1024_HMIIF.jpg",
+  "observedAt": "2027-01-02T06:15:00Z",
+  "retrievedAt": "2027-01-02T06:48:23.974Z",
+  "publishedAt": "Sat, 02 Jan 2027 06:40:09 GMT",
+  "sha256": "1a44018bdc9a2134c02e7aa4d652db10f330c9cbf26897402700e3877dd347c4"
 }
